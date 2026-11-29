@@ -313,6 +313,27 @@ class Compositor:
         return fr
 
 
+def run_index(out, cols=6, cw=300, ch=533):
+    """One numbered thumbnail per shot, so a shot can be pointed at by number."""
+    R = Renderer(SHOTS)
+    F = ImageFont.truetype(f'{HERE}/fonts/heebo-500.ttf', 44)
+    rows = math.ceil(len(R.tl) / cols)
+    sheet = Image.new('RGB', (cols * cw, rows * ch), (16, 16, 18))
+    d = ImageDraw.Draw(sheet)
+    for e in R.tl:
+        fr = cv2.resize(R.shot_frame(e, e['total'] / 2), (cw - 6, ch - 6), interpolation=cv2.INTER_AREA)
+        k = e['i']
+        x, y = (k % cols) * cw + 3, (k // cols) * ch + 3
+        sheet.paste(Image.fromarray(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB)), (x, y))
+        tm = e['t'] + e['x'] / 2
+        lab = f"{k + 1}  {int(tm // 60)}:{int(tm % 60):02d}"
+        bb = d.textbbox((x + 10, y + 4), lab, font=F)
+        d.rectangle((x, y, bb[2] + 12, bb[3] + 10), fill=(0, 0, 0))
+        d.text((x + 10, y + 4), lab, font=F, fill=(255, 225, 60))
+    sheet.save(out, quality=84)
+    print('index', out, len(R.tl), 'shots')
+
+
 def run_stills(times, out):
     C = Compositor()
     ims = []
@@ -351,6 +372,8 @@ def run_render(out, audio=None, cuts=None, audio_ss=0.0, t0=None, t1=None):
 if __name__ == '__main__':
     if sys.argv[1] == 'preview':
         run_preview()
+    elif sys.argv[1] == 'index':
+        run_index(sys.argv[2])
     elif sys.argv[1] == 'stills':
         run_stills([float(x) for x in sys.argv[3:]], sys.argv[2])
     else:

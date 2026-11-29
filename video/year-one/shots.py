@@ -86,8 +86,8 @@ SHOTS = [
     ph(462, (.36, .5, 1.0), (.34, .48, 1.15), x=0.2, cap='סתיו 2026'),
     ph(488, (.55, .5, 1.0), (.65, .5, 1.20), x=0.2),
     vd(90, 11.6, b=1, x=0.2, speed=0.84),                     # the laugh at the end of the skit
+    ph(491, (.45, .6, 1.0), (.35, .70, 1.20), x=0.2),
     vd(83, 67.3, b=1, x=0.2, z=1.6, fx=.45, fy=.42, cap='נובמבר 2026'),
-    ph(511, (.33, .5, 1.0), (.67, .5, 1.0), x=0.2),
     ph(492, (.47, .63, 1.2), (.47, .62, 1.35), x=0.2),
     vd(81, 1.0, b=2, x=0.2),                                  # a full class, last week
     # I  2:48  the quiet bars: everyone listening, today's class, the kids
