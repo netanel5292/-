@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Rubik";font-weight:900;src:url("../../fonts/Rubik-900.ttf")}
+@font-face{font-family:"Rubik";font-weight:800;src:url("../../fonts/Rubik-800.ttf")}
+@font-face{font-family:"Rubik";font-weight:700;src:url("../../fonts/Rubik-700.ttf")}
+@font-face{font-family:"Rubik";font-weight:500;src:url("../../fonts/Rubik-500.ttf")}
+@font-face{font-family:"Assistant";font-weight:800;src:url("../../fonts/Assistant-800.ttf")}
+@font-face{font-family:"Assistant";font-weight:700;src:url("../../fonts/Assistant-700.ttf")}
+:root{--gold:#ffc928;--navy:#141a2b;--blue:#2f6fe4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:"Rubik",sans-serif;font-weight:900;color:#fff;position:relative}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{background:linear-gradient(to bottom,rgba(0,0,0,.30) 0,rgba(0,0,0,0) 330px,rgba(0,0,0,0) 980px,rgba(0,0,0,.50) 1500px,rgba(0,0,0,.62) 1920px)}
+#flash{background:#fff;opacity:0}
+#dark{background:linear-gradient(to bottom,rgba(12,16,30,.80) 0,rgba(12,16,30,.66) 45%,rgba(12,16,30,.88) 100%);opacity:0}
+
+/* captions */
+.cap{position:absolute;left:60px;right:60px;text-align:center;line-height:1.2}
+.cap .ln{display:block;white-space:nowrap}
+.w{display:inline-block;margin:0 .11em;opacity:0;will-change:transform;
+   -webkit-text-stroke:16px #0b0e18;paint-order:stroke fill;stroke-linejoin:round;
+   text-shadow:0 8px 0 rgba(0,0,0,.55),0 14px 28px rgba(0,0,0,.55)}
+.w.hl{color:var(--navy);background:var(--gold);-webkit-text-stroke:0;text-shadow:none;
+   padding:.02em .22em .08em;border-radius:.14em;box-shadow:0 10px 0 rgba(0,0,0,.45),0 16px 30px rgba(0,0,0,.45)}
+.w.gold{color:var(--gold)}
+.big{font-size:132px}
+.mid{font-size:112px}
+.sm{font-size:98px}
+
+/* brand bug */
+#bug{position:absolute;top:226px;left:50%;display:flex;align-items:center;gap:16px;direction:ltr;
+  background:rgba(12,16,30,.72);border:2px solid rgba(255,255,255,.22);border-radius:60px;padding:10px 30px 10px 12px;white-space:nowrap}
+#bug .c{width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#bug img{width:66px;height:auto}
+#bug .t{font-size:34px;font-weight:800;letter-spacing:.04em}
+#bug .t b{color:var(--gold);font-weight:800}
+
+/* title */
+#title{position:absolute;left:0;right:0;top:1035px;text-align:center}
+#title .k{display:inline-block;font-size:44px;font-weight:800;letter-spacing:.12em;background:var(--navy);color:#fff;
+  padding:12px 34px;border-radius:50px;border:2px solid rgba(255,255,255,.25);direction:ltr}
+#title .k b{color:var(--gold)}
+#title .h{display:block;font-size:248px;line-height:1;margin-top:10px;
+  -webkit-text-stroke:22px #0b0e18;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.6),0 22px 40px rgba(0,0,0,.6)}
+#title .bar{display:block;height:26px;width:760px;margin:6px auto 0;background:var(--gold);border-radius:14px;
+  box-shadow:0 8px 0 rgba(0,0,0,.5);transform-origin:right center}
+
+/* info card */
+#info{position:absolute;left:120px;right:120px;top:1085px;background:rgba(16,21,38,.92);border-radius:44px;
+  border:3px solid rgba(255,255,255,.16);padding:40px 44px 46px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#info .tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:46px;padding:6px 30px 10px;border-radius:40px}
+#info .days{font-size:96px;line-height:1.05;margin-top:24px}
+#info .days .tm{color:var(--gold);direction:ltr;unicode-bidi:isolate;display:block;font-size:150px;line-height:1;margin-top:4px}
+#info .loc{font-family:"Assistant";font-weight:800;font-size:46px;margin-top:14px;color:#e9eefc;white-space:nowrap}
+
+/* cta */
+#cta{position:absolute;left:0;top:0;width:1080px;height:1920px;text-align:center}
+#cta .logo{position:absolute;left:50%;top:240px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(255,201,40,.95),0 24px 60px rgba(0,0,0,.6)}
+#cta .logo img{width:250px;height:auto;margin-top:6px}
+#cta .l1{position:absolute;left:0;right:0;top:590px;font-size:118px}
+#cta .price{position:absolute;left:0;right:0;top:715px;display:flex;justify-content:center;align-items:baseline;gap:22px;direction:rtl;color:var(--gold);line-height:1}
+#cta .price .n{font-size:330px;text-shadow:0 14px 0 rgba(0,0,0,.45)}
+#cta .price .s{font-size:170px;text-shadow:0 10px 0 rgba(0,0,0,.45)}
+#cta .l2{position:absolute;left:0;right:0;top:1050px;font-family:"Assistant";font-weight:800;font-size:54px;color:#e9eefc}
+#cta .btn{position:absolute;left:135px;right:135px;top:1160px;background:var(--gold);color:var(--navy);border-radius:90px;
+  padding:26px 20px 30px;box-shadow:0 14px 0 rgba(0,0,0,.45),0 30px 60px rgba(0,0,0,.5)}
+#cta .btn .a{display:block;font-size:62px;line-height:1.1}
+#cta .btn .p{display:block;font-size:92px;line-height:1.05;direction:ltr;unicode-bidi:isolate;letter-spacing:.01em}
+#cta .l3{position:absolute;left:0;right:0;top:1400px;font-family:"Assistant";font-weight:800;font-size:44px;color:#cfd8f3}
+.an{opacity:0;will-change:transform}
+</style>
+</head>
+<body>
+<div class="layer" id="shade"></div>
+<div class="layer" id="dark"></div>
+
+<div id="bug" class="an"><div class="c"><img src="../../../flyer/img/logo-dark.png"></div><div class="t">JEW JITSU <b>ASHKELON</b></div></div>
+
+<div class="cap big" id="c1" style="top:1180px"></div>
+<div class="cap sm" id="c2" style="top:1225px"></div>
+<div id="title"><span class="k an" id="tk">JEW JITSU <b>ASHKELON</b></span><span class="h an" id="th">היאבקות</span><span class="bar an" id="tb"></span></div>
+<div class="cap big" id="c3" style="top:1250px"></div>
+<div class="cap big" id="c4" style="top:1250px"></div>
+<div class="cap mid" id="c5" style="top:1200px"></div>
+<div class="cap mid" id="c6" style="top:1200px"></div>
+
+<div id="info" class="an">
+  <span class="tag an" id="i1">🤼 אימוני היאבקות</span>
+  <div class="days an" id="i2">ראשון ושלישי<span class="tm">19:15</span></div>
+  <div class="loc an" id="i3">📍 קניון לב אשקלון · קומה עליונה</div>
+</div>
+
+<div id="cta">
+  <div class="logo an" id="k0"><img src="../../../flyer/img/logo-dark.png"></div>
+  <div class="l1 an" id="k1">אימון ניסיון</div>
+  <div class="price an" id="k2"><span class="n">25</span><span class="s">₪</span></div>
+  <div class="l2 an" id="k3">בתיאום מראש · לכל הרמות</div>
+  <div class="btn an" id="k4"><span class="a">שלחו הודעה עכשיו</span><span class="p">052-2339675</span></div>
+  <div class="l3 an" id="k5">Jew Jitsu Ashkelon · קניון לב אשקלון</div>
+</div>
+
+<div class="layer" id="flash"></div>
+
+<script>
+const B = 0.4;                       // one beat (150 BPM)
+const END = 56 * B;                  // 22.4 s
+const CTA = 44 * B;                  // 17.6 s
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const backOut = p => { const c1 = 2.2, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const cubicOut = p => 1 - Math.pow(1 - p, 3);
+
+// caption groups: id, lines (array of [text, cls]), in, out, stagger, optional per-line delay
+const CAPS = [
+  { id: 'c1', tin: -0.16, tout: 4 * B, st: 0.09, lines: [[['חושב', ''], ['שאתה', '']], [['חזק?', 'hl']]] },
+  { id: 'c2', tin: 4 * B, tout: 12 * B, st: 0.10, lineAt: [4 * B, 8 * B], lines: [[['נראה', ''], ['אותך', ''], ['שורד', '']], [['דקה אחת', 'hl'], ['על', ''], ['המזרן', '']]] },
+  { id: 'c3', tin: 16 * B, tout: 20 * B, st: 0.12, lines: [[['אין', ''], ['מכונות.', 'gold']]] },
+  { id: 'c4', tin: 20 * B, tout: 24 * B, st: 0.10, lines: [[['אין', ''], ['קיצורי', 'gold'], ['דרך.', 'gold']]] },
+  { id: 'c5', tin: 24 * B, tout: 28 * B, st: 0.10, lines: [[['רק', ''], ['אתה,', ''], ['היריב', '']], [['והמזרן.', 'hl']]] },
+  { id: 'c6', tin: 28 * B, tout: 36 * B, st: 0.13, lines: [[['וחבר׳ה', ''], ['שלא', ''], ['נותנים', '']], [['לך', ''], ['לוותר.', 'hl']]] },
+];
+const words = [];
+for (const c of CAPS) {
+  const root = document.getElementById(c.id); let k = 0;
+  c.lines.forEach((ln, li) => {
+    const l = document.createElement('span'); l.className = 'ln'; root.appendChild(l);
+    let j = 0;
+    for (const [txt, cls] of ln) {
+      const s = document.createElement('span'); s.className = 'w ' + cls; s.textContent = txt; l.appendChild(s);
+      const base = c.lineAt ? c.lineAt[li] + j * c.st : c.tin + k * c.st;
+      words.push({ el: s, tin: base, tout: c.tout, hl: cls === 'hl' });
+      k++; j++;
+    }
+  });
+}
+function pop(el, t, tin, tout, opts = {}) {
+  const d = opts.d || 0.24, from = opts.from === undefined ? 0.45 : opts.from;
+  const p = clamp((t - tin) / d), q = tout === null ? 1 : clamp((tout - t) / 0.10);
+  let o = clamp((t - tin) / 0.07) * q;
+  if (t < tin) o = 0;
+  const s = (from + (1 - from) * backOut(p)) * (0.88 + 0.12 * q);
+  const y = (opts.rise || 0) * (1 - cubicOut(p));
+  const r = (opts.rot || 0) * (1 - cubicOut(p));
+  el.style.opacity = o.toFixed(3);
+  el.style.transform = `${opts.pre || ''} translateY(${y.toFixed(1)}px) scale(${s.toFixed(4)}) rotate(${r.toFixed(2)}deg)`;
+}
+const $ = id => document.getElementById(id);
+window.setTime = function (t) {
+  for (const w of words) pop(w.el, t, w.tin, w.tout, { rot: w.hl ? -5 : 0 });
+  // lower shade only while the footage plays under captions
+  $('shade').style.opacity = t < CTA ? 1 : clamp(1 - (t - CTA) / 0.2);
+  // brand bug
+  pop($('bug'), t, 16 * B, CTA, { pre: 'translateX(-50%)', from: 0.8, d: 0.3, rise: -30 });
+  // title (12..16 beats)
+  const t0 = 12 * B, t1 = 16 * B;
+  pop($('tk'), t, t0 + 0.10, t1, { from: 0.7, rise: 30 });
+  { // slam
+    const p = clamp((t - t0) / 0.20), q = clamp((t1 - t) / 0.10);
+    const s = 1 + 0.9 * Math.pow(1 - p, 3);
+    $('th').style.opacity = (t < t0 ? 0 : clamp((t - t0) / 0.05) * q).toFixed(3);
+    $('th').style.transform = `scale(${(s * (0.9 + 0.1 * q)).toFixed(4)}) rotate(${(-3 * (1 - p)).toFixed(2)}deg)`;
+    const pb = cubicOut(clamp((t - t0 - 0.14) / 0.26));
+    $('tb').style.opacity = (t < t0 + 0.14 ? 0 : q).toFixed(3);
+    $('tb').style.transform = `scaleX(${pb.toFixed(4)})`;
+  }
+  // info card (36..44 beats)
+  const i0 = 36 * B, i1 = 44 * B;
+  pop($('info'), t, i0, i1, { from: 0.86, d: 0.30, rise: 90 });
+  pop($('i1'), t, i0 + 0.10, i1, { from: 0.6 });
+  pop($('i2'), t, i0 + 0.26, i1, { from: 0.7, rise: 20 });
+  pop($('i3'), t, i0 + 0.46, i1, { from: 0.8, rise: 20 });
+  // CTA
+  $('dark').style.opacity = clamp((t - CTA) / 0.30).toFixed(3);
+  pop($('k0'), t, CTA + 0.05, null, { from: 0.3, d: 0.34 });
+  pop($('k1'), t, CTA + 0.30, null, { from: 0.6, rise: 30 });
+  pop($('k2'), t, CTA + 0.50, null, { from: 0.35, d: 0.30 });
+  pop($('k3'), t, CTA + 0.85, null, { from: 0.8, rise: 20 });
+  pop($('k4'), t, CTA + 1.10, null, { from: 0.6, d: 0.30, rise: 40 });
+  pop($('k5'), t, CTA + 1.50, null, { from: 0.9, rise: 16 });
+  if (t > CTA + 1.5) { // button pulse on the beat
+    const ph = ((t - CTA) / B) % 2; const pulse = 1 + 0.045 * Math.max(0, 1 - ph / 0.6);
+    $('k4').style.transform = `scale(${pulse.toFixed(4)})`;
+  }
+  // end fade
+  const fo = clamp((END - t) / 0.25);
+  // flashes on the drop, the title and the CTA
+  let f = 0;
+  for (const [ft, a] of [[12 * B, 0.85], [CTA, 0.8], [4 * B, 0.35], [8 * B, 0.45], [36 * B, 0.3]]) {
+    if (t >= ft) f = Math.max(f, a * clamp(1 - (t - ft) / 0.14));
+  }
+  $('flash').style.opacity = f.toFixed(3);
+  document.body.style.opacity = 1;
+};
+window.setTime(0);
+</script>
+</body>
+</html>

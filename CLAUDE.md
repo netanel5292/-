@@ -65,6 +65,14 @@ This is not a software project. There is no code, build, lint or test step. The 
 - The owner likes it when Claude proposes in-between steps on its own (e.g. "check the zoning with the municipality first"): keep adding them as quick tasks or weekly projects.
 - Social media workflow: the owner drops photos/videos into the Google Drive folder "Jew Jitsu – מדיה לפרסום" (id 1AaGLIPz3T7jcP9WzLEN6BYxoiUZtbVXi; subfolder "קליסטניקס" 1j4DJIbuG3owcu8N4fvG-Jvyi4iNuKW9A). Claude reads them, designs the post and caption, and saves the result in "מוכן לפרסום" (1AE7Iu3c5h1U1ZPFw9SRTt13BQ8HPIoNT). There is no Instagram/TikTok connector, so the owner (or Meta Business Suite scheduling) does the actual posting.
 
+## Finding media in Drive and making reels (29 Nov 2026)
+
+- **Where the footage is:** the big archive is the Drive folder "מדיה לעריכה" (id 1DmcJ1sHVDvAYyjByEt18DSNutWtgkVKy), not the small "Jew Jitsu – מדיה לפרסום" folder. File names say nothing about content, so list every video (`mimeType contains 'video/'`, about 240 files, 3 pages), download them, build contact sheets with ffmpeg and look at the frames.
+- **Getting full quality:** the Drive connector refuses downloads over 10 MB and uploads over about 3 MB. "מדיה לעריכה" is shared by link, so its files download in full quality (many are 4K) with `curl -L "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`. Files in the Drive root are private (IMG_8032 from 28 Nov, the May 2026 batch IMG_11xx–13xx): ask the owner to move them into "מדיה לעריכה" when they are needed. A finished video over 3 MB cannot be uploaded to Drive from here: send it to the owner in the session and commit it.
+- **Wrestling footage found:** IMG_8030 and IMG_8031 (24 Nov, 4K, adult sparring on the orange-circle mat, the best material), IMG_4245–4250 (in-house youth competition with a crowd, the coach refereeing), IMG_1597 / 1601 / 1604 (June, the coach demonstrating lifts and takedowns).
+- **Reel pipeline:** `reels/wrestling/` holds the finished wrestling reel, its cover, the Hebrew caption and `src/` (cut list in `spec.py`, captions in `overlay.html` rendered with Chromium, original music synthesized in `synth.py`, `build.sh` rebuilds it). Reuse it for the next reel: cuts sit on a 150 BPM grid, captions stay between y=1180 and y=1480 so the app's buttons do not cover them, fonts are in `reels/fonts/`.
+- **Wrestling classes:** Sunday 19:15–20:30 and Tuesday 19:15–21:00 (long session). The studio is on the top floor of the Lev Ashkelon mall (קניון לב אשקלון). Public phone on all material: 052-2339675.
+
 ## Where things stand (handoff, 19 Nov 2026)
 
 - **Decisions this week:** the space (Tomer, Migdal entrance, `m_place`) before the lease ends on 30 Nov; the lead-form ad with Lior Ben Hamo handling leads (`m_leadform`, weekly project p11, budget ₪1,000); retention (`m_retain`, project p12); a "year one" campaign for 30 Nov (`m_year1`); a demo class at the Chabad school.
