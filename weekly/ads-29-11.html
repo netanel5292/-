@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תוכנית הפרסום דצמבר</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Assistant:wght@600;700;800&display=swap">
+<style>
+/* Layout: one 1080px sheet. Top third = this week (what to switch on). Below = the month, then what comes next. */
+:root{
+  --navy:#0b1430; --ink:#141a2b; --mut:#4a5370; --mut2:#5d6680; --bg:#eef1f7; --card:#fff; --line:#dbe0ea;
+  --red:#d6332b; --orange:#ef6a3a; --yel:#ffd65c; --gold:#e8b92e; --green:#1c8a4e;
+  --ig:#c8237f; --tt:#0f9c9c; --cl:#c6613f; --off:#c9cfdc;
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Assistant",sans-serif;color:var(--ink)}
+.sheet{width:1080px;background:var(--bg);padding:36px 44px 30px;display:flex;flex-direction:column;gap:18px}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* platform marks */
+.pf{display:inline-grid;place-items:center;width:var(--s,92px);height:var(--s,92px);border-radius:24%;flex:none}
+.pf svg{width:62%;height:62%;display:block}
+.pf.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.pf.tt{background:#010101}
+
+header{position:relative;border-radius:34px;overflow:hidden;background:var(--navy);color:#fff;display:flex;align-items:center;padding:30px 36px 34px;gap:26px}
+header::after{content:"";position:absolute;left:-30px;bottom:-14px;width:420px;height:26px;background:var(--gold);transform:rotate(-3deg)}
+header .logo{width:170px;height:170px;overflow:hidden;background:#fff;border-radius:50%;display:grid;place-items:center;flex:none}
+header .logo img{width:156px}
+header h1{font-family:"Rubik";font-weight:900;font-size:74px;margin:0;line-height:1}
+header .d1{margin-top:12px;font-family:"Rubik";font-weight:700;font-size:32px;color:var(--yel)}
+header .d2{margin-top:4px;font-size:25px;font-weight:700;color:#c9d4f5}
+header .pfs{margin-inline-start:auto;display:flex;align-items:flex-end;gap:18px;position:relative;z-index:1}
+header .pfs div{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:"Rubik";font-weight:800;font-size:24px}
+header .pfs small{font-family:"Assistant";font-weight:700;font-size:20px;color:#c9d4f5;margin-top:-6px}
+
+.sec{display:flex;align-items:baseline;gap:16px;margin-top:14px}
+.sec b{font-family:"Rubik";font-weight:900;font-size:58px;line-height:1}
+.sec span{font-size:30px;font-weight:800;color:var(--mut)}
+.sec::after{content:"";flex:1;height:6px;border-radius:3px;background:var(--line);align-self:center}
+
+.boom{background:linear-gradient(100deg,var(--red),var(--orange));color:#fff;border-radius:28px;padding:22px 30px;display:flex;align-items:center;gap:24px}
+.boom .big{font-family:"Rubik";font-weight:900;font-size:84px;line-height:.9;background:#fff;color:var(--red);border-radius:20px;padding:10px 20px 14px}
+.boom b{display:block;font-family:"Rubik";font-weight:800;font-size:42px;line-height:1.1}
+.boom span{font-size:28px;font-weight:700}
+
+.h{font-family:"Rubik";font-weight:800;font-size:38px;margin:6px 0 0}
+.acts{display:flex;flex-direction:column;gap:14px}
+.act{display:flex;align-items:center;gap:22px;background:var(--card);border-radius:28px;padding:20px 26px}
+.act .num{width:62px;height:62px;border-radius:50%;background:var(--c);color:var(--nc,#fff);font-family:"Rubik";font-weight:900;font-size:36px;display:grid;place-items:center;flex:none}
+.act .at{flex:1;min-width:0}
+.act .when{display:inline-block;background:var(--c);color:var(--nc,#fff);font-family:"Rubik";font-weight:800;font-size:25px;border-radius:999px;padding:3px 18px 4px}
+.act .at b{display:block;font-family:"Rubik";font-weight:800;font-size:40px;line-height:1.15;margin-top:6px}
+.act .at span{font-size:28px;font-weight:700;color:var(--mut)}
+.act .amt{text-align:center;flex:none;border-inline-start:3px solid var(--line);padding-inline-start:24px}
+.act .amt b{display:block;font-family:"Rubik";font-weight:900;font-size:68px;line-height:1}
+.act .amt span{font-size:26px;font-weight:800;color:var(--mut)}
+.act.today{--c:var(--red)}
+.act.tue{--c:var(--gold);--nc:var(--ink)}
+
+.card{background:var(--card);border-radius:28px;padding:20px 26px 22px}
+.card h2{font-family:"Rubik";font-weight:800;font-size:34px;margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.card h2 small{font-family:"Assistant";font-size:24px;color:var(--mut2);font-weight:700;margin-inline-start:auto}
+.rows{display:flex;flex-direction:column;gap:12px}
+.sr{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700;line-height:1.25}
+.sr b{font-weight:800}
+.sr .em{width:56px;font-size:40px;text-align:center;flex:none}
+.fix{background:#fff8e6;border:3px dashed var(--gold);border-radius:22px;padding:14px 22px;font-size:26px;font-weight:700;line-height:1.3}
+
+/* this week, day by day */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;border-bottom:4px solid var(--ink);padding:0 6px}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:250px}
+.day .v{font-family:"Rubik";font-weight:900;font-size:34px;line-height:1.2}
+.day .bar{width:78%;border-radius:8px 8px 0 0;background:var(--c)}
+.day.off .v{font-size:26px;color:var(--mut2);font-weight:800;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:8px 6px 0;text-align:center}
+.dl b{display:block;font-family:"Rubik";font-weight:800;font-size:27px}
+.dl span{display:block;font-size:22px;font-weight:700;color:var(--mut2)}
+.dl i{display:flex;justify-content:center;gap:5px;margin-top:6px;min-height:34px}
+.dl em{display:block;font-style:normal;font-family:"Rubik";font-weight:800;font-size:22px;margin-top:4px;border-radius:999px;padding:2px 0 3px}
+.dl .s em{background:var(--red);color:#fff}.dl .w em{background:var(--gold);color:var(--ink)}.dl .o em{background:var(--off);color:var(--ink)}
+
+/* the month */
+.split{display:flex;gap:4px;height:74px}
+.split div{border-radius:10px;background:var(--c)}
+.leg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.lg{display:flex;align-items:center;gap:12px}
+.lg .sw{width:14px;height:54px;border-radius:7px;background:var(--c);flex:none}
+.lg .em{font-size:42px;width:54px;text-align:center;flex:none}
+.lg b{display:block;font-family:"Rubik";font-weight:900;font-size:40px;line-height:1}
+.lg span{font-size:24px;font-weight:800;color:var(--mut)}
+
+.wk{display:grid;grid-template-columns:220px 1fr;column-gap:18px;row-gap:6px;align-items:center;padding:16px 0;border-top:3px solid var(--line)}
+.wk:first-of-type{border-top:0;padding-top:4px}
+.wk .nm b{display:block;font-family:"Rubik";font-weight:900;font-size:36px;line-height:1.05}
+.wk .nm span{font-size:25px;font-weight:800;color:var(--mut)}
+.wk .tr{display:flex;align-items:center;gap:14px}
+.wk .bars{display:flex;gap:4px;height:54px;flex:none}
+.wk .bars div{border-radius:6px 0 0 6px;background:var(--c)}
+.wk .bars div:first-child{border-radius:0}
+.wk .bars div:only-child{border-radius:6px 0 0 6px}
+.wk .tot{font-family:"Rubik";font-weight:900;font-size:44px;line-height:1}
+.wk .tag{font-family:"Rubik";font-weight:800;font-size:22px;border-radius:999px;padding:3px 14px 4px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.wk .tag.hot{background:var(--red);color:#fff}
+.wk .det{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:25px;font-weight:700;color:var(--ink)}
+.wk .det div{display:flex;align-items:center;gap:9px}
+
+.two{display:grid;grid-template-columns:330px 1fr;gap:18px}
+.pct{background:var(--navy);color:#fff;border-radius:28px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.pct b{font-family:"Rubik";font-weight:900;font-size:108px;line-height:.95;color:var(--yel)}
+.pct span{font-size:27px;font-weight:700;line-height:1.25;margin-top:8px}
+.rh{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rh div{border-radius:20px;padding:14px 8px 16px;text-align:center;background:var(--c);color:var(--tc,#fff)}
+.rh b{display:block;font-family:"Rubik";font-weight:900;font-size:40px;line-height:1.1}
+.rh span{font-size:25px;font-weight:800}
+.why,.fix,.sr div,.pct span,.mine li div{text-wrap:balance}
+.why{font-size:27px;font-weight:700;line-height:1.3;margin-top:14px}
+
+/* next */
+.steps{display:flex;flex-direction:column;gap:0}
+.st{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start;position:relative;padding-bottom:18px}
+.st .chip{font-family:"Rubik";font-weight:900;font-size:30px;text-align:center;border-radius:18px;padding:12px 6px 14px;background:var(--navy);color:var(--yel);position:relative;z-index:1}
+.st:not(:last-child)::before{content:"";position:absolute;right:92px;top:40px;bottom:-6px;width:6px;background:var(--line)}
+.st .bx{background:var(--card);border-radius:24px;padding:16px 24px 18px}
+.st .bx b{display:block;font-family:"Rubik";font-weight:800;font-size:36px;line-height:1.15}
+.st .bx p{margin:6px 0 0;font-size:27px;font-weight:700;line-height:1.3;color:var(--mut)}
+.st .bx p strong{color:var(--ink);font-weight:800}
+
+.mine{background:var(--navy);color:#fff;border-radius:28px;padding:22px 28px 26px}
+.mine h2{font-family:"Rubik";font-weight:800;font-size:36px;margin:0 0 12px;color:var(--yel)}
+.mine ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.mine li{font-size:27px;font-weight:700;line-height:1.3;display:flex;gap:12px}
+.mine li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--yel);flex:none;margin-top:12px}
+.mine li b{color:var(--yel)}
+.foot{text-align:center;font-size:21px;font-weight:700;color:var(--mut2)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="ttp" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+  <g id="igg"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="#fff"/></g>
+  <g id="ttg"><use href="#ttp" fill="#25F4EE" transform="translate(-.75 -.6)"/><use href="#ttp" fill="#FE2C55" transform="translate(.75 .6)"/><use href="#ttp" fill="#fff"/></g>
+</defs></svg>
+
+<div class="sheet">
+
+<header>
+  <div class="logo"><img src="../flyer/img/logo.png" alt="לוגו Jew Jitsu Ashkelon"></div>
+  <div class="tx"><h1>תוכנית הפרסום</h1><div class="d1">דצמבר 2026 · <span class="n">₪2,000</span> לחודש</div><div class="d2">29.11.2026 · Jew Jitsu Ashkelon</div></div>
+  <div class="pfs">
+    <div><span class="pf ig" style="--s:128px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>אינסטגרם<small>חזק</small></div>
+    <div><span class="pf tt" style="--s:84px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span>טיקטוק<small>קטן</small></div>
+  </div>
+</header>
+
+<!-- ============ THIS WEEK ============ -->
+<div class="sec"><b>השבוע</b><span>ראשון 29.11 עד רביעי 2.12</span></div>
+
+<div class="boom"><div class="big n">₪750</div><div><b>שבוע 1: הכי חזק בחודש</b><span>מפעילים 3 קידומים · מחמישי הכול כבוי</span></div></div>
+
+<div class="h">מה אני מפעיל</div>
+<div class="acts">
+  <div class="act today">
+    <div class="num">1</div>
+    <span class="pf ig" style="--s:108px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>
+    <div class="at"><div class="when">היום · ראשון 29.11</div><b>קידום באינסטגרם</b><span>רץ ראשון ושני</span></div>
+    <div class="amt"><b class="n">₪210</b><span>ליום × יומיים</span></div>
+  </div>
+  <div class="act today">
+    <div class="num">2</div>
+    <span class="pf tt" style="--s:108px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span>
+    <div class="at"><div class="when">היום · ראשון 29.11</div><b>קידום בטיקטוק</b><span>רץ ראשון ושני</span></div>
+    <div class="amt"><b class="n">₪75</b><span>ליום × יומיים</span></div>
+  </div>
+  <div class="act tue">
+    <div class="num">3</div>
+    <span class="pf ig" style="--s:108px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>
+    <div class="at"><div class="when">שלישי 1.12 בבוקר</div><b>קידום שני באינסטגרם</b><span>רץ שלישי ורביעי</span></div>
+    <div class="amt"><b class="n">₪90</b><span>ליום × יומיים</span></div>
+  </div>
+</div>
+
+<div class="fix">כבר שמת היום <span class="n">₪260</span> ליום באינסטגרם? ביום שלישי שים <span class="n">₪40</span> ליום במקום <span class="n">₪90</span>, והשבוע נשאר <span class="n">₪750</span>.</div>
+
+<div class="card">
+  <h2>בכל קידום מגדירים</h2>
+  <div class="rows">
+    <div class="sr"><span class="pf ig" style="--s:56px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span><div><b>מטרה:</b> הודעות בוואטסאפ · <b>אזור:</b> אשקלון + 10 ק״מ</div></div>
+    <div class="sr"><span class="pf tt" style="--s:56px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span><div><b>מטרה:</b> כניסות לפרופיל (אם אין: צפיות) · <b>אזור:</b> הכי קרוב לאשקלון</div></div>
+    <div class="sr"><span class="em">🎬</span><div><b>מה מקדמים:</b> פוסט ״שנה למכון״ או הסרטון הכי טוב</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>השבוע יום אחרי יום <small>כמה כסף רץ בכל יום</small></h2>
+  <div class="days">
+    <div class="day" style="--c:var(--red)"><div class="v n">₪285</div><div class="bar" style="height:190px"></div></div>
+    <div class="day" style="--c:var(--red)"><div class="v n">₪285</div><div class="bar" style="height:190px"></div></div>
+    <div class="day" style="--c:var(--gold)"><div class="v n">₪90</div><div class="bar" style="height:60px"></div></div>
+    <div class="day" style="--c:var(--gold)"><div class="v n">₪90</div><div class="bar" style="height:60px"></div></div>
+    <div class="day off"><div class="v">כבוי</div></div>
+    <div class="day off"><div class="v">כבוי</div></div>
+    <div class="day off"><div class="v">כבוי</div></div>
+  </div>
+  <div class="dl">
+    <div class="s"><b>ראשון</b><span>29.11</span><i><span class="pf ig" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span><span class="pf tt" style="--s:32px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span></i><em>חזק</em></div>
+    <div class="s"><b>שני</b><span>30.11</span><i><span class="pf ig" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span><span class="pf tt" style="--s:32px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span></i><em>חזק</em></div>
+    <div class="w"><b>שלישי</b><span>1.12</span><i><span class="pf ig" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span></i><em>חלש</em></div>
+    <div class="w"><b>רביעי</b><span>2.12</span><i><span class="pf ig" style="--s:32px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span></i><em>חלש</em></div>
+    <div class="o"><b>חמישי</b><span>3.12</span><i></i><em>כבוי</em></div>
+    <div class="o"><b>שישי</b><span>4.12</span><i></i><em>כבוי</em></div>
+    <div class="o"><b>שבת</b><span>5.12</span><i></i><em>כבוי</em></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>עוד שלושה דברים השבוע</h2>
+  <div class="rows">
+    <div class="sr"><span class="em">📲</span><div><b>כל יום:</b> לענות לכל הודעה תוך שעה, ולרשום את הליד בלוח עם מאיפה הגיע</div></div>
+    <div class="sr"><span class="em">🛠️</span><div><b>עד חמישי, 30 דק׳ פעם אחת:</b> לבנות במטא את קמפיין דצמבר, ואז שבועות 2, 3 ו-4 נדלקים ונכבים לבד</div></div>
+    <div class="sr"><span class="em">🔎</span><div><b>חמישי, 2 דק׳:</b> לוודא ששום קידום לא רץ, ולספור כמה הודעות וכמה קבעו ניסיון</div></div>
+  </div>
+</div>
+
+<!-- ============ THE MONTH ============ -->
+<div class="sec"><b>החודש</b><span>דצמבר 2026</span></div>
+
+<div class="card">
+  <h2>לאן הולכים <span class="n">₪2,000</span></h2>
+  <div class="split">
+    <div style="--c:var(--ig);flex:1350"></div>
+    <div style="--c:var(--tt);flex:300"></div>
+    <div style="--c:var(--cl);flex:350"></div>
+  </div>
+  <div class="leg">
+    <div class="lg"><span class="sw" style="--c:var(--ig)"></span><span class="pf ig" style="--s:54px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span><div><b class="n">₪1,350</b><span>אינסטגרם · חזק</span></div></div>
+    <div class="lg"><span class="sw" style="--c:var(--tt)"></span><span class="pf tt" style="--s:54px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span><div><b class="n">₪300</b><span>טיקטוק · קטן</span></div></div>
+    <div class="lg"><span class="sw" style="--c:var(--cl)"></span><span class="em">🤖</span><div><b class="n">₪350</b><span>מנוי Claude (בערך)</span></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4 שבועות: רוב הכסף בהתחלה <small>בלי המנוי: <span class="n">₪1,650</span></small></h2>
+
+  <div class="wk">
+    <div class="nm"><b>שבוע 1</b><span>29.11 עד 2.12</span></div>
+    <div class="tr"><div class="bars" style="width:420px"><div style="--c:var(--ig);flex:600"></div><div style="--c:var(--tt);flex:150"></div></div><div class="tot n">₪750</div><span class="tag hot">השבוע</span></div>
+    <div class="det">
+      <div><span class="pf ig" style="--s:34px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>ראשון–שני <span class="n">₪210</span> ליום · שלישי–רביעי <span class="n">₪90</span></div>
+      <div><span class="pf tt" style="--s:34px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span>ראשון–שני <span class="n">₪75</span> ליום</div>
+    </div>
+  </div>
+
+  <div class="wk">
+    <div class="nm"><b>שבוע 2</b><span>6 עד 9.12</span></div>
+    <div class="tr"><div class="bars" style="width:280px"><div style="--c:var(--ig);flex:350"></div><div style="--c:var(--tt);flex:150"></div></div><div class="tot n">₪500</div><span class="tag">חנוכה · משכורות ה-10</span></div>
+    <div class="det">
+      <div><span class="pf ig" style="--s:34px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>ראשון–שני <span class="n">₪120</span> ליום · שלישי–רביעי <span class="n">₪55</span></div>
+      <div><span class="pf tt" style="--s:34px"><svg viewBox="-1 -1 26 26"><use href="#ttg"/></svg></span>ראשון–שני <span class="n">₪75</span> ליום</div>
+    </div>
+  </div>
+
+  <div class="wk">
+    <div class="nm"><b>שבוע 3</b><span>13 עד 16.12</span></div>
+    <div class="tr"><div class="bars" style="width:112px"><div style="--c:var(--ig);flex:1"></div></div><div class="tot n">₪200</div><span class="tag">רק ראשון–שני</span></div>
+    <div class="det">
+      <div><span class="pf ig" style="--s:34px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>ראשון–שני <span class="n">₪100</span> ליום</div>
+    </div>
+  </div>
+
+  <div class="wk">
+    <div class="nm"><b>שבוע 4</b><span>20 עד 23.12</span></div>
+    <div class="tr"><div class="bars" style="width:112px"><div style="--c:var(--ig);flex:1"></div></div><div class="tot n">₪200</div><span class="tag">רק ראשון–שני</span></div>
+    <div class="det">
+      <div><span class="pf ig" style="--s:34px"><svg viewBox="0 0 24 24"><use href="#igg"/></svg></span>ראשון–שני <span class="n">₪100</span> ליום</div>
+    </div>
+  </div>
+</div>
+
+<div class="two">
+  <div class="pct"><b class="n">75%</b><span>מהכסף יוצא עד ה-9 בחודש. זה תופס גם את משכורות ה-1 וגם את ה-10.</span></div>
+  <div class="card">
+    <h2>הקצב בכל שבוע</h2>
+    <div class="rh">
+      <div style="--c:var(--red)"><b>חזק</b><span>ראשון–שני</span></div>
+      <div style="--c:var(--gold);--tc:var(--ink)"><b>חלש</b><span>שלישי–רביעי</span></div>
+      <div style="--c:var(--off);--tc:var(--ink)"><b>כבוי</b><span>חמישי–שבת</span></div>
+    </div>
+    <div class="why">ליד של חמישי מתקרר עד ראשון, אז לא משלמים עליו.</div>
+  </div>
+</div>
+
+<!-- ============ NEXT ============ -->
+<div class="sec"><b>הלאה</b><span>איך זה הופך לאוטומטי</span></div>
+
+<div class="steps">
+  <div class="st"><div class="chip">דצמבר</div><div class="bx"><b>מטא מתזמנת לבד</b><p>בונים את החודש פעם אחת, <strong>30 דק׳</strong>. כל שבוע נדלק ונכבה לבד.<br>טיקטוק נשאר ידני: שני קידומים בחודש, 2 דק׳ כל אחד.</p></div></div>
+  <div class="st"><div class="chip">סוף דצמבר</div><div class="bx"><b>בודקים מה זה הביא</b><p>סופרים: לידים ← ניסיונות ← נרשמים.<br><strong>צפי:</strong> 35 עד 55 לידים, 4 עד 7 נרשמים (הערכה גסה).<br><strong>יעד:</strong> נרשם חדש בעד <strong class="n">₪400</strong>.</p></div></div>
+  <div class="st"><div class="chip">ינואר</div><div class="bx"><b>עבד? מחברים אותי ישירות למטא</b><p>אני בונה ומתזמן, אתה מאשר ב-<strong>2 דק׳ בחודש</strong>.<br>לא עבד? מחליפים מודעה וקהל לפני שמוסיפים כסף.</p></div></div>
+</div>
+
+<div class="mine">
+  <h2>מה הוספתי משלי (אפשר לשנות)</h2>
+  <ul>
+    <li><div><b>שבועות 3 ו-4 רק ראשון–שני.</b> סכום קטן בשלישי–רביעי לא מזיז כלום.</div></li>
+    <li><div><b>טיקטוק רק בשבועות 1 ו-2,</b> בקידום מהאפליקציה. סכום קטן על חודש שלם נעלם.</div></li>
+    <li><div><b>מהשבוע הבא מתחילים במוצ״ש בערב,</b> ומתקשרים ללידים בראשון בבוקר.</div></li>
+    <li><div><b>תוכנית אחת</b> במקום שתי משימות הממומן שפתוחות בלוח.</div></li>
+    <li><div><b>שדה ״מקור״ לכל ליד.</b> בנובמבר יצאו <span class="n">₪1,080</span> ואי אפשר לדעת מה הם הביאו.</div></li>
+  </ul>
+</div>
+
+<div class="foot">הסכומים לפי <span class="n">₪2,000</span> לחודש כולל המנוי · הצפי הוא הערכה ולא נתון · ג׳ו-ג׳יצו אשקלון</div>
+</div>
+</body>
+</html>
