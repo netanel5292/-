@@ -65,6 +65,13 @@ This is not a software project. There is no code, build, lint or test step. The 
 - The owner likes it when Claude proposes in-between steps on its own (e.g. "check the zoning with the municipality first"): keep adding them as quick tasks or weekly projects.
 - Social media workflow: the owner drops photos/videos into the Google Drive folder "Jew Jitsu – מדיה לפרסום" (id 1AaGLIPz3T7jcP9WzLEN6BYxoiUZtbVXi; subfolder "קליסטניקס" 1j4DJIbuG3owcu8N4fvG-Jvyi4iNuKW9A). Claude reads them, designs the post and caption, and saves the result in "מוכן לפרסום" (1AE7Iu3c5h1U1ZPFw9SRTt13BQ8HPIoNT). There is no Instagram/TikTok connector, so the owner (or Meta Business Suite scheduling) does the actual posting.
 
+## Year-one memory film (29 Nov 2026)
+
+- The owner asked for a moving, authentic (not promotional) film of the renovation and the first year: smiling people, tools in hand, ending on a big smiling group, with the song "עוף מוזר" in the background.
+- Recipe in `video/year-one/`: `shots.py` (the shot list: photo/video numbers, framing, durations, date captions), `edit.py` (renderer, 1080x1920 at 30 fps; `preview`, `stills`, `render`), `beats.py` (snaps the cuts to a song's beats), `manifest.json` (file names and sizes of the 606 source files, numbered in time order), `fetch.py` (downloads them given a title-to-id map). No media and no Drive ids are stored here because this repository is public.
+- Source: the Drive folder "מדיה לעריכה" (find it by name with the Drive connector), media from Nov 2025 on. The Drive connector moves at most 10 MB per file in either direction; the folder is shared by link, so files download directly over HTTPS. A finished video cannot be uploaded to Drive from the cloud session: send it to the owner as a file.
+- Status: silent draft v1 (3:01, 69 shots) sent to the owner on 29 Nov. Still needed: the song as an audio file (mp3/m4a) in "מדיה לעריכה"; YouTube is not reachable from the cloud session. Then run `beats.py` and render again with `--audio`.
+
 ## Where things stand (handoff, 19 Nov 2026)
 
 - **Decisions this week:** the space (Tomer, Migdal entrance, `m_place`) before the lease ends on 30 Nov; the lead-form ad with Lior Ben Hamo handling leads (`m_leadform`, weekly project p11, budget ₪1,000); retention (`m_retain`, project p12); a "year one" campaign for 30 Nov (`m_year1`); a demo class at the Chabad school.
