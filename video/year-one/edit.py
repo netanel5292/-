@@ -15,7 +15,7 @@ MAN = json.load(open(HERE + '/manifest.json'))
 IMGS = {m['n']: m for m in MAN if m['kind'] == 'img'}
 VIDS = {m['n']: m for m in MAN if m['kind'] == 'vid'}
 sys.path.insert(0, HERE)
-from shots import SHOTS, CAPTIONS, END_TEXT  # noqa
+from shots import SHOTS, CAPTIONS, END_TEXT, SONG  # noqa
 
 
 def local_file(m):
@@ -37,6 +37,7 @@ class Photo:
         s_fit = min(W / w, H / h)
         self.s0 = s_fill if base == 'fill' else s_fit
         self.f0, self.f1 = sh['f0'], sh.get('f1', sh['f0'])
+        self.ease = sh.get('ease', False)
         zmax = max(self.f0[2], self.f1[2])
         r = self.s0 * zmax                      # pre-resize so that max zoom is 1:1
         r = min(r, 2.2 * 1.0) if r > 1 else r
@@ -59,6 +60,8 @@ class Photo:
 
     def frame(self, u):
         """u in [0,1] across the shot."""
+        if self.ease:
+            u = 1 - (1 - u) ** 2.2
         fx = self.f0[0] + (self.f1[0] - self.f0[0]) * u
         fy = self.f0[1] + (self.f1[1] - self.f0[1]) * u
         z = self.f0[2] * (self.f1[2] / self.f0[2]) ** u
@@ -157,19 +160,19 @@ class Clip:
 
 # ---------- timeline ----------
 def build_timeline(shots, cuts=None):
-    """Returns list of (shot, t_start, d, xfade_in, total_visible)."""
+    """Shot i starts x/2 before its downbeat, so the dissolve is centred on the beat."""
     tl = []
-    t = 0.0
+    bars = 0.0
     for i, sh in enumerate(shots):
-        d = sh['d']
-        if cuts is not None:
-            d = cuts[i + 1] - cuts[i]
-        tl.append(dict(sh=sh, t=t, d=d, x=sh.get('x', 0.0), i=i))
-        t += d
+        x = sh.get('x', 0.0)
+        t = 0.0 if i == 0 else SONG['T0'] + SONG['BAR'] * bars - x / 2
+        tl.append(dict(sh=sh, t=t, x=x, i=i))
+        bars += sh['b']
     for i, e in enumerate(tl):
-        nx = tl[i + 1]['x'] if i + 1 < len(tl) else 0.0
-        e['total'] = e['d'] + nx
-    return tl, t
+        nxt = tl[i + 1] if i + 1 < len(tl) else None
+        e['d'] = (nxt['t'] if nxt else SONG['END']) - e['t']
+        e['total'] = e['d'] + (nxt['x'] if nxt else 0.0)
+    return tl, SONG['END']
 
 
 def text_layer(lines, y, sizes, weights, alpha=255, spacing=18):
@@ -254,7 +257,7 @@ def run_preview():
         sh = e['sh']
         name = (f"P{sh['p']}" if 'p' in sh else f"V{sh['v']}")
         cells.append((a, f"{e['i']} {name} {e['t']:.1f}s"))
-        cells.append((b, f"   d={e['d']:.1f}"))
+        cells.append((b, f"   b={sh['b']} d={e['d']:.1f}"))
     per = 16
     for s in range(0, len(cells), per):
         sheet = Image.new('RGB', (8 * cw, 2 * ch), (20, 20, 20))
@@ -277,7 +280,7 @@ class Compositor:
         for c in CAPTIONS:
             e = R.tl[c['shot']]
             rgb, al, y0, y1 = text_layer([c['text']], c.get('y', 1500), [c.get("size", 56)], [c.get("w", 500)])
-            self.caps.append(dict(t0=e['t'] + c.get('dt', 0.35), dur=c.get('dur', 2.6), rgb=rgb, al=al, y0=y0, y1=y1))
+            self.caps.append(dict(t0=e['t'] + c.get('dt', 0.3), dur=c.get('dur', 3.0), rgb=rgb, al=al, y0=y0, y1=y1))
         e_last = R.tl[-1]
         et = END_TEXT
         rgb, al, y0, y1 = text_layer(et['lines'], et['y'], et['sizes'], et['weights'], spacing=et.get('spacing', 22))
@@ -327,7 +330,7 @@ def run_render(out, audio=None, cuts=None, audio_ss=0.0, t0=None, t1=None):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
     if audio:
         cmd += ['-ss', f'{audio_ss + a_start:.3f}', '-i', audio]
-        af = f'afade=t=in:st=0:d=0.5,afade=t=out:st={a_end - a_start - 3.0:.3f}:d=3.0'
+        af = f'afade=t=out:st={a_end - a_start - 0.6:.3f}:d=0.6'
         cmd += ['-map', '0:v', '-map', '1:a', '-af', af, '-c:a', 'aac', '-b:a', '192k']
     else:
         cmd += ['-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '64k']
