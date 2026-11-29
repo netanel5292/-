@@ -35,11 +35,11 @@ This is not a software project. There is no code, build, lint or test step. The 
   - Unlimited: ₪400 by standing order / credit card, ₪420 cash / Bit / PayBox.
   - 3 times a week ₪360 (from 29 Nov 2026; was ₪350); twice a week ₪280 by standing order / credit card, ₪310 cash / Bit / PayBox (from 29 Nov 2026); once a week ₪180; open mat only ₪50 (a month).
   - A standing order can be stopped at any time: no penalty, no cancellation fee, no month's notice (printed on the price list).
-  - Single class ₪50. Trial class (from 19 Nov 2026): ₪25 by prior arrangement, paid in advance through the Arbox link; deducted from the membership if the trainee signs up that same week. A trial without prior arrangement: ₪50. Discounts for reservists, soldiers and security forces: ask at the desk.
+  - Single class ₪60 (from 29 Nov 2026; was ₪50). Trial class (from 19 Nov 2026): ₪25 by prior arrangement, paid in advance through the Arbox link; deducted from the membership if the trainee signs up that same week. A trial without prior arrangement: ₪50. Discounts for reservists, soldiers and security forces: ask at the desk.
   - Standing order on a credit card, charged from the sign-up date a month ahead. Cash / Bit / PayBox: paid in advance for the next two months.
   - All members may come to open mat (Fridays and as announced in the WhatsApp group). Morning classes only by arrangement in the "אימוני בוקר" group.
   - No classes on Pesach, Shavuot and Sukkot (including Chol HaMoed), Memorial Day and Independence Day, 2 days of Chanukah, and Purim day.
-  - Private training (BJJ, wrestling, Muay Thai, classic boxing, self-defense): ₪230 a single session; ₪205 a session in a prepaid 5-pack; ₪185 a session in a prepaid 10-pack.
+  - Private training (BJJ, wrestling, Muay Thai, classic boxing, self-defense): ₪230 a single session; ₪210 a session in a prepaid 5-pack (₪1,050 in total; from 29 Nov 2026, was ₪205); ₪185 a session in a prepaid 10-pack (₪1,850 in total).
   - Earlier note from the owner: most trainees pay ₪280.
 - **Space costs:** rent ₪12,000 + VAT a month (rises by ₪1,000 + VAT from 1 Dec 2026; the dashboard's "🔮 שנה קדימה" forecast includes it), public arnona ₪1,000, regular arnona ₪1,500. Other costs are not yet known.
 - **Location:** Ashkelon. The owner is looking for another, cheaper space in Ashkelon and is seriously considering a move.
