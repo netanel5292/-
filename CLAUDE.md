@@ -33,7 +33,8 @@ This is not a software project. There is no code, build, lint or test step. The 
 - **Trainees:** 65 at present (21 November 2026). The dashboard's top +/− counter (`studio/settings.trainees`) and the current month's trainee count in the finance tab (`finance/months`) are kept in sync: changing either updates the other and the forecasts. The "מי רשום" tab now stores each trainee's preferred class times (`pref`); ask for them when a trainee joins.
 - **Price list** (full version in `pricing/mechiron.html`, printable PDF `pricing/mechiron.pdf`):
   - Unlimited: ₪400 by standing order / credit card, ₪420 cash / Bit / PayBox.
-  - 3 times a week ₪350; twice a week ₪280; once a week ₪180; open mat only ₪50 (a month).
+  - 3 times a week ₪360 (from 29 Nov 2026; was ₪350); twice a week ₪280 by standing order / credit card, ₪310 cash / Bit / PayBox (from 29 Nov 2026); once a week ₪180; open mat only ₪50 (a month).
+  - A standing order can be stopped at any time: no penalty, no cancellation fee, no month's notice (printed on the price list).
   - Single class ₪50. Trial class (from 19 Nov 2026): ₪25 by prior arrangement, paid in advance through the Arbox link; deducted from the membership if the trainee signs up that same week. A trial without prior arrangement: ₪50. Discounts for reservists, soldiers and security forces: ask at the desk.
   - Standing order on a credit card, charged from the sign-up date a month ahead. Cash / Bit / PayBox: paid in advance for the next two months.
   - All members may come to open mat (Fridays and as announced in the WhatsApp group). Morning classes only by arrangement in the "אימוני בוקר" group.
