@@ -106,9 +106,10 @@ class Play:
     """A clip on the whole screen."""
     count = 0
 
-    def __init__(self, v, ss, beats, z=1.0, fx=.5, fy=.5, extra=0.0):
+    def __init__(self, v, ss, beats, z=1.0, fx=.5, fy=.5, extra=0.0, speed=1.0, flash=False):
         Play.count += 1
-        self.clip = Clip(1000 + Play.count, dict(v=v, ss=ss, z=z, fx=fx, fy=fy), beats * BEAT + extra)
+        self.flash = flash                      # a short white flash on the cut that ends this clip
+        self.clip = Clip(1000 + Play.count, dict(v=v, ss=ss, z=z, fx=fx, fy=fy, speed=speed), beats * BEAT + extra)
 
     def render(self, tau):
         return self.clip.frame_at(int(round(tau * FPS)))
@@ -197,19 +198,22 @@ def trio(top, right, left, top_h=760):
     ])
 
 
-def prints(slots, step=0.5):
+def prints(slots, step=0.5, times=None):
     """Prints tossed onto the table. slot = (photo, crop, cx, cy, w, h, tilt)."""
     items = []
     for k, (n, kw, cx, cy, w, h, rot) in enumerate(slots):
         img, a = as_print(tile(n, w, h, **kw), rot)
         items.append(dict(img=img, a=a, cx=cx, cy=cy, kind='drop', dx=(700 if cx > W / 2 else -700),
-                          dy=(900 if cy > H / 2 else -900), t=k * step, dur=0.5))
+                          dy=(900 if cy > H / 2 else -900), t=times[k] if times else k * step, dur=0.5))
     return Collage(items)
 
 
 PORTRAIT4 = [(305, 470, 600, 800, -5.0), (775, 560, 600, 800, 4.0), (300, 1350, 600, 800, 3.5), (780, 1440, 600, 800, -4.0)]
 PORTRAIT6 = [(290, 345, 500, 640, -4.0), (790, 385, 500, 640, 5.0), (300, 955, 500, 640, 3.0),
              (790, 995, 500, 640, -3.0), (285, 1565, 500, 640, -5.0), (795, 1595, 500, 640, 4.0)]
+PORTRAIT5 = [(290, 345, 500, 610, -4.0), (790, 375, 500, 610, 4.5), (290, 1545, 500, 610, 3.5),
+             (790, 1575, 500, 610, -4.0), (540, 960, 620, 650, -2.0)]      # the last one lands in the middle
+QUICK4 = [0.0, 0.0, 0.5, 1.0]                     # drop times for a four-print scene that lasts three seconds
 MIXED4 = [(290, 410, 540, 720, -5.0), (790, 450, 540, 720, 4.0), (500, 1095, 860, 645, 3.0), (585, 1585, 860, 645, -3.5)]
 
 
@@ -222,15 +226,18 @@ def build():
     P = lambda n, **kw: (n, kw)
     return [
         (4, Still(20), None),
+        # the hall before the work, slowed a touch so the finger snap lands on the downbeat that follows
+        (8, Play(6, 0.03, 8, speed=0.9375, flash=True), None),
         (8, corners(P(16, fy=.42), P(30, fy=.40), P(27), P(28, fy=.45), P(42, fy=.42)), None),
         (4, Still(39, fy=.45), None),
-        (4, Play(6, 1.4, 4), None),
-        (8, prints(with_slots([P(38, fy=.45), P(43, fx=.62, fy=.45), P(34, fy=.42), P(25, fy=.40)], PORTRAIT4)), None),
+        (8, prints(with_slots([P(38, fy=.45), P(25, fy=.36), P(34, fy=.42), P(43, fx=.62, fy=.45),
+                               P(36, fy=.365)], PORTRAIT5)), None),
         (8, grid6([P(45, fy=.42), P(55, fx=.57), P(47, fx=.45, crop=(0, .215, 1, .785)),
                    P(59, fy=.40), P(69, fy=.40), P(67, fy=.45)]), 'דצמבר 2025'),
-        (4, Still(90, fy=.62, z=1.15), None),
-        (8, prints(with_slots([P(61, fy=.38), P(85, fy=.40), P(75, fy=.45), P(86, fx=.58),
+        (4, Still(87), None),
+        (8, prints(with_slots([P(61, fy=.38), P(85, fy=.40), P(75, fy=.45), P(84, fy=.38),
                                P(94, fx=.55), P(101)], PORTRAIT6)), None),
+        (4, Still(90, fy=.62, z=1.15), None),
         (4, stack3([P(62, fy=.52, z=1.1), P(98, fy=.56), P(103)]), None),
         (2, Play(11, 2.5, 2), 'ינואר 2026'),
         (2, Play(18, 5.5, 2), None),
@@ -242,8 +249,8 @@ def build():
         (2, Play(34, 1.2, 2), 'פברואר 2026'),
         (2, Play(91, 15.8, 2), None),
         (4, Still(396, fy=.62, z=1.3), None),
-        (8, prints(with_slots([P(330, fx=.42, fy=.44, z=1.15), P(398, fy=.42), P(604), P(603)], MIXED4)), 'אביב 2026'),
-        (2, Play(41, 1.8, 2), None),
+        (6, prints(with_slots([P(330, fx=.42, fy=.44, z=1.15), P(398, fy=.42), P(604), P(603)], MIXED4), times=QUICK4), 'אביב 2026'),
+        (4, Play(41, 1.3, 4), None),
         (2, Play(53, 3.8, 2, z=1.45, fx=.55, fy=.8), None),
         (4, Still(601, fx=.46), 'קיץ 2026'),
         (4, stack3([P(605), P(423, fy=.47), P(441, fy=.6)]), None),
@@ -256,7 +263,7 @@ def build():
                     P(479, fy=.52), cw=640, ch=480, crot=-3.5), None),
         (2, Play(90, 12.2, 2), 'נובמבר 2026'),
         (2, Play(83, 67.6, 2, z=1.6, fx=.45, fy=.42), None),
-        (8, prints(with_slots([P(503, fx=.45, z=1.1), P(512), P(510), P(511, fy=.62, z=1.25)], MIXED4)), None),
+        (6, prints(with_slots([P(503, fx=.45, z=1.1), P(512), P(510), P(511, fy=.62, z=1.25)], MIXED4), times=QUICK4), None),
         (2, Play(81, 2.5, 2, extra=0.7), None),
     ]
 
@@ -280,11 +287,12 @@ class Film:
             prev = (sc, beats * BEAT - 1 / FPS)
             b += beats
         self.t_final = tb(b) - 0.5
+        self.flashes = [t1 for t0, t1, sc in self.segs if getattr(sc, 'flash', False)]
         self.final = Photo(dict(p=435, f0=(.5, .62, 1.33), f1=(.5, .5, 1.0), base='fit', bgk=0.85, ease=True))
         self.add_cap('נובמבר 2025', 0.9, 2.2)
         et = edit.END_TEXT
         rgb, al, y0, y1 = text_layer(et['lines'], et['y'], et['sizes'], et['weights'], spacing=et.get('spacing', 22))
-        self.caps.append(dict(t0=self.t_final + 4.3, dur=1e9, rgb=rgb, al=al, y0=y0, y1=y1, scrim=True))
+        self.caps.append(dict(t0=self.t_final + 1.5, dur=1e9, rgb=rgb, al=al, y0=y0, y1=y1, scrim=True))
         self.vig8 = np.repeat((vignette_mask() * 255).astype(np.uint8), 3, axis=2)
         ys = np.arange(H, dtype=np.float32)
         self.scrim = (np.clip((ys - 1250) / 420, 0, 1) ** 1.3)[:, None, None]
@@ -329,6 +337,11 @@ class Film:
                 fr = cv2.addWeighted(fin, a, fr, 1 - a, 0)
             else:
                 fr = fin
+        for tf in self.flashes:
+            lt = t - tf
+            if 0 <= lt < 0.2:
+                a = 0.5 * (1 - lt / 0.2) ** 2
+                fr = cv2.addWeighted(fr, 1 - a, np.full_like(fr, 255), a, 0)
         fr = cv2.multiply(fr, self.vig8, scale=1 / 255.0)
         for c in self.caps:
             lt = t - c['t0']
