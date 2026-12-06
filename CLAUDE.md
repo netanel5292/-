@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is not a software project. There is no code, build, lint or test step. The repository holds business and marketing material for the owner's martial-arts studio. Talk to the owner in Hebrew, and write content for the studio in Hebrew.
 
 - `CLAUDE_CODE_BUSINESS_COMMANDS.md`: a Hebrew guide to Claude Code commands, agents, video editing and reminders for promoting the business.
+- `video/bjj-competition-rules.mp4`: a 68-second vertical (9:16) stick-figure explainer on what is legal and illegal in jiu-jitsu competitions (15 situations, a referee, green/red verdicts per division), built on 6 Dec from the Grappling Industries legal-techniques chart the owner sent. The owner's rules for it: at most 1:10, and the banner on top must say the rules hold only in some competitions and the video is a general explanation. Source in `video/bjj-rules/` (`anim.js` holds the scenarios and poses); `sh video/bjj-rules/build.sh` re-renders it. Cover image: `video/bjj-competition-rules-cover.png`.
 - `.claude/agents/`: three subagents. `social` (posts, reels, captions), `ideas` (cheap growth ideas), `property` (new-space search). The dashboard shows them under "הצוות שלי". The property agent's scheduled task (07:56 Sun–Fri, Israel; writes to the `listings` collection and `agents/property`) is disabled since 2 Dec at the owner's request, so the search runs only when he asks.
 
 ## The business
