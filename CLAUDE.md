@@ -37,7 +37,7 @@ This is not a software project. There is no code, build, lint or test step. The 
 - **Classes:** Brazilian jiu-jitsu, classic boxing, Muay Thai, wrestling, and kids' classes (mostly mixed disciplines).
 - **Trainees:** 72. November 2026 closed with 72 (owner confirmed, 3 Dec) and December opened with the same count (it was 65 on 21 Nov). The dashboard's top +/− counter (`studio/settings.trainees`) and the current month's trainee count in the finance tab (`finance/months`) are kept in sync: changing either updates the other and the forecasts. The "מי רשום" tab now stores each trainee's preferred class times (`pref`); ask for them when a trainee joins.
 - **Price list** (full version in `pricing/mechiron.html`, printable PDF `pricing/mechiron.pdf`):
-  - Unlimited: ₪410 by standing order / credit card (from 30 Nov 2026; was ₪400), ₪420 cash / Bit / PayBox.
+  - Unlimited: ₪410 by standing order / credit card (from 30 Nov 2026; was ₪400), ₪450 cash / Bit / PayBox (from 15 Dec 2026; was ₪420).
   - 3 times a week ₪360 (from 29 Nov 2026; was ₪350); twice a week ₪280 by standing order / credit card, ₪310 cash / Bit / PayBox (from 29 Nov 2026); once a week ₪180; open mat only ₪50 (a month).
   - A standing order can be stopped at any time: no penalty, no cancellation fee, no month's notice (printed on the price list).
   - Single class ₪60 (from 29 Nov 2026; was ₪50). Trial class (from 19 Nov 2026): ₪25 by prior arrangement, paid in advance through the Arbox link; deducted from the membership if the trainee signs up that same week. A trial without prior arrangement: ₪50. Discounts for reservists, soldiers and security forces: ask at the desk.
