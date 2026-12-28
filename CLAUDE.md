@@ -47,6 +47,7 @@ This is not a software project. There is no code, build, lint or test step. The 
   - No classes on Pesach, Shavuot and Sukkot (including Chol HaMoed), Memorial Day and Independence Day, 2 days of Chanukah, and Purim day.
   - Private training (BJJ, wrestling, Muay Thai, classic boxing, self-defense): ₪230 a single session; ₪210 a session in a prepaid 5-pack (₪1,050 in total; from 29 Nov 2026, was ₪205); ₪185 a session in a prepaid 10-pack (₪1,850 in total).
   - Earlier note from the owner: most trainees pay ₪280.
+- **New lease (owner, 28 Dec):** the owner signed for the coming year in the mall: rent ₪10,000 + VAT (₪11,800), no public arnona, regular arnona ₪1,500. `finance/plan` holds it (rent e01, arnona e02, `rentUp.a` set to 0 so no rise is added). Fixed costs are now about ₪18,200 a month and break-even about 63 trainees at a ₪271 average. He wants to focus only on this signed deal: the dashboard no longer has the Migdal option, the alternative-rent buttons or the purple what-if line (versions 79–80). Older lines here about ₪15,380 rent, a ₪1,100 mall discount, break-even 83 and running out of cash in March are outdated.
 - **Space costs:** rent ₪12,000 + VAT a month (rises by ₪1,000 + VAT from 1 Dec 2026; the dashboard's "🔮 שנה קדימה" forecast includes it), public arnona ₪1,000, regular arnona ₪1,500. Other costs are not yet known.
 - **Location:** Ashkelon. The owner is looking for another, cheaper space in Ashkelon and is seriously considering a move.
 - **Age:** the first year ends at the end of November 2026.
